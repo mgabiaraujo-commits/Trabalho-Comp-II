@@ -94,15 +94,15 @@ class CrisisTrajectoryAnalyzer:
             self.df[col] = pd.to_numeric(self.df[col], errors="coerce")
 
     def filtrar_escopo(self, escopo: str) -> pd.DataFrame:
-    mapa_paises = {
-        "Estados Unidos (USA)": "USA",
-        "Reino Unido (UK)": "UK",
-        "Japão (Japan)": "Japan",
-        "Portugal": "Portugal",
-    }
-    if escopo in mapa_paises:
-        return self.df.loc[self.df["country"] == mapa_paises[escopo]].copy()
-    return self.df.copy()  
+        mapa_paises = {
+            "Estados Unidos (USA)": "USA",
+            "Reino Unido (UK)": "UK",
+            "Japão (Japan)": "Japan",
+            "Portugal": "Portugal",
+        }
+        if escopo in mapa_paises:
+            return self.df.loc[self.df["country"] == mapa_paises[escopo]].copy()
+        return self.df.copy()  
 
     def montar_eventos(self, esc_df: pd.DataFrame) -> pd.DataFrame:
         eventos = esc_df.loc[esc_df["crisisJST"] > 0, ["country", "year"]].rename(
