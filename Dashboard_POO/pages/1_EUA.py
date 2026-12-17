@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
-from Análise_MacroeconômicaPOO import moddata
+from Análise_Macroeconômica import moddata
 
 
 class AnalisadorCrisesPais:
