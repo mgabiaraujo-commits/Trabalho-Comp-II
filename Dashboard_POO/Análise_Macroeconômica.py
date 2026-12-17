@@ -94,9 +94,15 @@ class CrisisTrajectoryAnalyzer:
             self.df[col] = pd.to_numeric(self.df[col], errors="coerce")
 
     def filtrar_escopo(self, escopo: str) -> pd.DataFrame:
-        if escopo == "Estados Unidos (USA)":
-            return self.df.loc[self.df["country"] == "USA"].copy()
-        return self.df.copy()
+    mapa_paises = {
+        "Estados Unidos (USA)": "USA",
+        "Reino Unido (UK)": "UK",
+        "Japão (Japan)": "Japan",
+        "Portugal": "Portugal",
+    }
+    if escopo in mapa_paises:
+        return self.df.loc[self.df["country"] == mapa_paises[escopo]].copy()
+    return self.df.copy()  
 
     def montar_eventos(self, esc_df: pd.DataFrame) -> pd.DataFrame:
         eventos = esc_df.loc[esc_df["crisisJST"] > 0, ["country", "year"]].rename(
@@ -272,12 +278,17 @@ Esse contraste forte entre média e mediana evidencia que poucos episódios com 
 
         analyzer = CrisisTrajectoryAnalyzer(moddata)
         escopo = st.radio(
-            "Escopo das crises:",
-            ["Estados Unidos (USA)", "Todos os países"],
-            horizontal=True,
-            key="escopo_trajetoria_media",
-        )
-
+    "Escopo das crises:",
+    [
+        "Estados Unidos (USA)",
+        "Reino Unido (UK)",
+        "Japão (Japan)",
+        "Portugal",
+        "Todos os países",
+    ],
+    horizontal=True,
+    key="escopo_trajetoria_media",
+)
         esc_df = analyzer.filtrar_escopo(escopo)
         evento_df = analyzer.montar_eventos(esc_df)
 
